@@ -1,0 +1,39 @@
+config:
+  spec:
+    destination:
+      server: https://kubernetes.default.svc
+    source:
+      repoURL: https://github.com/sdertyu/k8s-playground-deployment.git
+      targetRevision: HEAD
+
+applications:
+  - name: my-web-app-dev
+    path: my-web-app/overlays/dev
+    namespace: default
+  - name: my-web-app-prod
+    path: my-web-app/overlays/prod
+    namespace: prod
+
+  # - name: prometheus-stack
+  #   namespace: prometheus-stack
+  #   helm:
+  #     repoURL: https://prometheus-community.github.io/helm-charts
+  #     chart: kube-prometheus-stack
+  #     version: "84.3.0"
+  #     valuesPath: platform/prometheus-stack/values.yaml
+
+  - name: rancher
+    namespace: cattle-system
+    helm:
+      repoURL: https://releases.rancher.com/server-charts/stable
+      chart: rancher
+      version: "2.14.1"
+      valuesPath: Common/rancher/values.yaml
+
+  # - name: nginx-ingress
+  #   namespace: ingress-nginx
+  #   helm:
+  #     repoURL: https://helm.nginx.com/stable
+  #     chart: nginx-ingress
+  #     version: "2.5.1"
+  #     valuesPath: platform/nginx-ingress/values.yaml

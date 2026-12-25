@@ -1,0 +1,8 @@
+hostname: rancher.localhost
+replicas: 1
+bootstrapPassword: "admin"
+
+ingress:
+  enabled: false
+
+tls: external

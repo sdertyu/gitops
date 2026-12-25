@@ -1,0 +1,4 @@
+apiVersion: v2
+name: apps
+description: A Helm chart for ArgoCD Application of Applications
+version: 0.1.0
