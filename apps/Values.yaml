@@ -3,16 +3,10 @@ config:
     destination:
       server: https://kubernetes.default.svc
     source:
-      repoURL: https://github.com/sdertyu/k8s-playground-deployment.git
+      repoURL: https://github.com/sdertyu/gitops.git
       targetRevision: HEAD
 
 applications:
-  - name: my-web-app-dev
-    path: my-web-app/overlays/dev
-    namespace: default
-  - name: my-web-app-prod
-    path: my-web-app/overlays/prod
-    namespace: prod
 
   # - name: prometheus-stack
   #   namespace: prometheus-stack
